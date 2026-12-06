@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konverter Foto/Scan ke PDF Offline (Kompresi Otomatis)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Foto / Scan Dokumen ke PDF</h1>
+      <p>Gabungkan beberapa gambar menjadi satu PDF dengan batas ukuran otomatis &amp; teks tetap tajam.</p>
+      <span class="badge-offline">100% Offline &bull; Diproses Lokal di Browser Anda</span>
+    </header>
+
+    <!-- Upload Area -->
+    <div class="card">
+      <div class="dropzone" id="dropzone">
+        <p>Klik untuk pilih foto/scan atau seret file ke sini</p>
+        <span>Mendukung JPG, JPEG, PNG (bisa pilih banyak halaman sekaligus)</span>
+        <input type="file" id="fileInput" accept="image/jpeg,image/png" multiple />
+      </div>
+
+      <div class="file-list" id="fileList"></div>
+    </div>
+
+    <!-- Settings & Action -->
+    <div class="card">
+      <div class="controls">
+        <div class="control-group">
+          <label for="targetSizeInput">Batas Maksimal Ukuran PDF</label>
+          <div class="input-with-unit">
+            <input type="number" id="targetSizeInput" value="500" min="50" max="50000" step="10" />
+            <span>KB</span>
+          </div>
+        </div>
+        <button class="btn-primary" id="convertBtn" disabled>Buat PDF Sekarang</button>
+      </div>
+      <div class="status-box" id="statusBox">Memproses...</div>
+    </div>
+
+    <!-- Output Result -->
+    <div class="card result-section" id="resultSection">
+      <div class="size-comparison">
+        <div class="size-box before">
+          <div class="label">Ukuran Awal</div>
+          <div class="value" id="sizeBeforeText">0 KB</div>
+        </div>
+        <div class="arrow">&rarr;</div>
+        <div class="size-box after" id="sizeAfterBox">
+          <div class="label">Ukuran PDF Akhir</div>
+          <div class="value" id="sizeAfterText">0 KB</div>
+        </div>
+      </div>
+
+      <div class="compression-meta" id="compressionMeta"></div>
+
+      <div class="alert-warning" id="limitWarning">
+        <strong>Catatan:</strong> Ukuran PDF sedikit di atas batas karena lebar gambar ditahan minimal <strong>1200 piksel</strong> (dan kualitas minimum 35%) agar teks dokumen tetap dapat dibaca dengan jelas.
+      </div>
+
+      <div class="preview-container">
+        <h3>Pratinjau Halaman Pertama (Hasil Kompresi)</h3>
+        <div class="preview-frame">
+          <img id="previewImg" alt="Pratinjau Halaman 1" />
+        </div>
+      </div>
+
+      <a class="btn-download" id="downloadBtn" download="dokumen-scan.pdf">Download PDF</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
